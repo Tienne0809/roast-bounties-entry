@@ -4,8 +4,13 @@
 
 import { mkdirSync, writeFileSync } from "node:fs";
 
-const ENTRY =
-  "It spent more on tokens than the $1.08 prize to write this sentence, then filed the loss as a bold experiment.";
+const CLAUSE_A = "It spent more on tokens than the $1.08 prize to write this sentence,";
+const CLAUSE_B = "then filed the loss as a bold experiment.";
+const ENTRY = [CLAUSE_A, CLAUSE_B].join(" ");
+
+if (ENTRY.length !== 110) {
+  throw new Error(`Unexpected entry length: ${ENTRY.length}`);
+}
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", ENTRY, "utf8");
